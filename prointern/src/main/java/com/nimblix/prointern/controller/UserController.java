@@ -2,6 +2,7 @@ package com.nimblix.prointern.controller;
 
 import com.nimblix.prointern.dto.LoginRequest;
 import com.nimblix.prointern.dto.SignupRequest;
+import com.nimblix.prointern.dto.UpdatePasswordRequest;
 import com.nimblix.prointern.model.User;
 import com.nimblix.prointern.service.UserService;
 import com.nimblix.prointern.util.UserResponse;
@@ -32,6 +33,17 @@ public class UserController {
         } catch (RuntimeException e) {
             return ResponseEntity
                     .status(HttpStatus.UNAUTHORIZED)
+                    .body(new UserResponse<>(false, e.getMessage(), null));
+        }
+    }
+
+    @PostMapping("/update-password")
+    public ResponseEntity<UserResponse<User>> updatePassword(@RequestBody UpdatePasswordRequest request) {
+        try {
+            User user = userService.updatePassword(request.getEmail(), request.getOldPassword(), request.getNewPassword());
+            return ResponseEntity.ok(new UserResponse<>(true, "Password updated successfully!", user));
+        } catch (RuntimeException e) {
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST)
                     .body(new UserResponse<>(false, e.getMessage(), null));
         }
     }

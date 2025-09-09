@@ -8,4 +8,6 @@ public interface UserService {
     User registerUser(SignupRequest register);
 
     User loginUser(String email, String password);
+
+    User updatePassword(String email, String oldPassword, String newPassword);
 }

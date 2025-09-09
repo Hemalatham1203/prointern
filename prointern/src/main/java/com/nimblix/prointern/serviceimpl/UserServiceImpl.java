@@ -45,4 +45,19 @@ public class UserServiceImpl implements UserService {
 
         return user;
     }
+
+    @Override
+    public User updatePassword(String email, String oldPassword, String newPassword) {
+        User user = userRepository.findByEmail(email)
+                .orElseThrow(() -> new RuntimeException("User not found"));
+
+        // Check old password
+        if (!user.getPassword().equals(oldPassword)) {
+            throw new RuntimeException("Old password is incorrect");
+        }
+
+        // Update password
+        user.setPassword(newPassword);
+        return userRepository.save(user);
+    }
 }
